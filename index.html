@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>🥠 Today's Dopamine Fortune | Ren Wei Shi</title>
+  <style>
+    :root {
+      --bg-gradient: radial-gradient(circle at top, #57a773 0%, #2e6f57 55%, #1b4332 100%);
+      --machine-frame: linear-gradient(145deg, #fceabb 0%, #f8b500 30%, #d4af37 55%, #9e720b 85%, #fff0b3 100%);
+      --machine-body: linear-gradient(180deg, #359268 0%, #1e563f 100%);
+      --accent: #ffd700;
+      --accent-glow: rgba(255, 215, 0, 0.7);
+      --card-bg: rgba(255, 255, 255, 0.14);
+      --card-border: rgba(255, 215, 0, 0.55);
+      --text-main: #fff8e7;
+      --text-sub: #fce3a6;
+      --btn-grad: linear-gradient(135deg, #ffe58f 0%, #e0a82e 50%, #b37b12 100%);
+      --btn-text: #052e16;
+      --bulb-on: #fff6b3;
+      --bulb-shadow: #ffd700;
+    }
+
+
+    body.theme-classic {
+      --bg-gradient: radial-gradient(circle at top, #6b0f21 0%, #2d050d 55%, #120105 100%);
+      --machine-body: linear-gradient(180deg, #881327 0%, #480813 100%);
+      --btn-text: #2b060d;
+    }
+
+    body.theme-wedding {
+      --bg-gradient: radial-gradient(circle at top, #fdf2f8 0%, #f3e8ff 55%, #e9d5ff 100%);
+      --machine-frame: linear-gradient(145deg, #ffffff 0%, #fbcfe8 30%, #e9d5ff 65%, #f5d0fe 100%);
+      --machine-body: linear-gradient(180deg, #9d174d 0%, #6b21a8 100%);
+      --accent: #f9a8d4;
+      --accent-glow: rgba(244, 114, 182, 0.65);
+      --card-bg: rgba(255, 255, 255, 0.24);
+      --card-border: rgba(253, 242, 248, 0.75);
+      --text-main: #ffffff;
+      --text-sub: #fce7f3;
+      --btn-grad: linear-gradient(135deg, #fbcfe8 0%, #f472b6 50%, #db2777 100%);
+      --btn-text: #ffffff;
+      --bulb-on: #ffffff;
+      --bulb-shadow: #f472b6;
+    }
+
+    body.theme-cyber {
+      --bg-gradient: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 60%, #020617 100%);
+      --machine-frame: linear-gradient(145deg, #22d3ee 0%, #818cf8 35%, #e879f9 70%, #38bdf8 100%);
+      --machine-body: linear-gradient(180deg, #1e1b4b 0%, #090d16 100%);
+      --accent: #22d3ee;
+      --accent-glow: rgba(34, 211, 238, 0.75);
+      --card-bg: rgba(15, 23, 42, 0.68);
+      --card-border: rgba(34, 211, 238, 0.55);
+      --text-main: #f0f9ff;
+      --text-sub: #a5f3fc;
+      --btn-grad: linear-gradient(135deg, #22d3ee 0%, #6366f1 50%, #d946ef 100%);
+      --btn-text: #ffffff;
+      --bulb-on: #67e8f9;
+      --bulb-shadow: #e879f9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 14px 40px;
+      transition: background 0.5s ease;
+      overflow-x: hidden;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* Minimal Floating Top Bar */
+    .top-bar {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 8px 14px;
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(12px);
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .bar-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .pill-btn.active {
+      background: var(--btn-grad);
+      color: var(--btn-text);
+      border-color: transparent;
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    /* Main Slot Machine */
+    .machine-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+      max-width: 880px;
+    }
+
+    .slot-machine {
+      flex: 1;
+      max-width: 780px;
+      background: var(--machine-frame);
+      padding: 14px;
+      border-radius: 36px;
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.58),
+        inset 0 2px 6px rgba(255, 255, 255, 0.85),
+        0 0 38px var(--accent-glow);
+      position: relative;
+      border: 2px solid rgba(255, 215, 130, 0.65);
+    }
+    .slot-machine.jackpot {
+      animation: jackpotGlow 0.55s ease-in-out 6 alternate;
+    }
+    @keyframes jackpotGlow {
+      from { box-shadow: 0 25px 60px rgba(0,0,0,0.58), 0 0 28px rgba(255,190,60,0.45); }
+      to { box-shadow: 0 25px 60px rgba(0,0,0,0.58), 0 0 72px rgba(255,205,70,0.95); }
+    }
+
+    .slot-machine.shake {
+      animation: machineShake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    @keyframes machineShake {
+      10%, 90% { transform: translate3d(-2px, 0, 0) rotate(-0.4deg); }
+      20%, 80% { transform: translate3d(3px, 0, 0) rotate(0.4deg); }
+      30%, 50%, 70% { transform: translate3d(-4px, 0, 0) rotate(-0.6deg); }
+      40%, 60% { transform: translate3d(4px, 0, 0) rotate(0.6deg); }
+    }
+
+    .machine-inner {
+      background: var(--machine-body);
+      border-radius: 26px;
+      padding: 20px 18px 24px;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 10px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    .marquee-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 8px;
+      margin-bottom: 12px;
+    }
+
+    .marquee-row.bottom {
+      margin-top: 16px;
+      margin-bottom: 0;
+    }
+
+    .bulb {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .bulb.lit {
+      background: var(--bulb-on);
+      box-shadow: 0 0 10px var(--bulb-shadow), 0 0 20px var(--bulb-shadow);
+      transform: scale(1.2);
+    }
+
+    .crown {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .crown-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid var(--card-border);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    .crown h1 {
+      font-size: clamp(23px, 4.2vw, 32px);
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      background: linear-gradient(180deg, #ffffff 10%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .reels-window {
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      border-radius: 20px;
+      padding: 12px;
+      border: 3px solid rgba(255, 215, 0, 0.58);
+      box-shadow: inset 0 12px 24px rgba(0, 0, 0, 0.85), inset 0 -12px 24px rgba(0, 0, 0, 0.85);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .reel-col {
+      background: linear-gradient(180deg, #e2e8f0 0%, #ffffff 22%, #ffffff 78%, #cbd5e1 100%);
+      border-radius: 14px;
+      height: 126px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 6px;
+      text-align: center;
+      color: #1e293b;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 6px 12px rgba(0,0,0,0.22), inset 0 -6px 12px rgba(0,0,0,0.22);
+    }
+
+    .reel-emoji {
+      font-size: 40px;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .reel-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: #334155;
+    }
+
+    .reel-col.spinning .reel-emoji,
+    .reel-col.spinning .reel-label {
+      filter: blur(1.5px);
+      transform: scale(0.94);
+    }
+
+    /* Physical Lever */
+    .lever-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .lever-box:active { cursor: grabbing; }
+    .lever-box.dragging .lever-arm { transition: none; }
+    .lever-box.dragging .lever-ball { box-shadow: 0 10px 22px rgba(225,29,72,0.55); }
+
+    .lever-track {
+      width: 18px;
+      height: 150px;
+      background: linear-gradient(90deg, #334155, #94a3b8, #1e293b);
+      border-radius: 999px;
+      position: relative;
+      border: 2px solid rgba(255,255,255,0.25);
+    }
+
+    .lever-arm {
+      width: 10px;
+      height: 85px;
+      background: linear-gradient(90deg, #cbd5e1, #ffffff, #64748b);
+      position: absolute;
+      bottom: 50%;
+      left: 50%;
+      transform: translateX(-50%);
+      transform-origin: bottom center;
+      border-radius: 999px;
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .lever-ball {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ff8fa3, #e11d48 55%, #881337 100%);
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55);
+    }
+
+    .lever-box.pulled .lever-arm {
+      transform: translateX(-50%) scaleY(-0.85);
+    }
+
+    .lever-hint {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      writing-mode: vertical-rl;
+      letter-spacing: 2px;
+    }
+
+    .action-row {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .spin-btn {
+      background: var(--btn-grad);
+      color: var(--btn-text);
+      border: none;
+      border-radius: 999px;
+      padding: 16px 46px;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 24px var(--accent-glow);
+      transition: all 0.18s ease;
+    }
+
+    .spin-btn:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .spin-btn:disabled {
+      opacity: 0.68;
+      cursor: not-allowed;
+    }
+
+    .result-card {
+      margin-top: 20px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid var(--card-border);
+      border-radius: 22px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .result-card.pop {
+      animation: cardPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes cardPop {
+      0% { transform: scale(0.92); opacity: 0.5; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .result-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .fortune-cookie { position: relative; width: 92px; height: 58px; margin: 2px auto 8px; font-size: 54px; line-height: 58px; }
+    .cookie-half { position: absolute; inset: 0; transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1); }
+    .cookie-left { clip-path: polygon(0 0, 52% 0, 44% 100%, 0 100%); }
+    .cookie-right { clip-path: polygon(52% 0, 100% 0, 100% 100%, 44% 100%); }
+    .result-card.cracked .cookie-left { transform: translateX(-17px) rotate(-13deg); }
+    .result-card.cracked .cookie-right { transform: translateX(17px) rotate(13deg); }
+    .result-quote {
+      font-size: clamp(18px, 3.2vw, 23px); font-weight: 800; line-height: 1.55; color: #5b3413;
+      background: linear-gradient(180deg, #fffaf0, #fff1cf); border: 1px dashed rgba(146,96,32,0.45);
+      border-radius: 6px; box-shadow: 0 5px 16px rgba(0,0,0,0.22); padding: 14px 18px;
+      margin: 0 auto 12px; max-width: 560px; transform: rotate(-0.6deg);
+    }
+
+    .result-mission {
+      font-size: 14px;
+      color: var(--text-sub);
+      background: rgba(0, 0, 0, 0.25);
+      padding: 8px 14px;
+      border-radius: 12px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    .result-tools {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Hidden Admin Settings Modal */
+    .settings-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .settings-modal.open {
+      display: flex;
+    }
+
+    .settings-box {
+      width: 100%;
+      max-width: 640px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #18181b;
+      border: 1.5px solid rgba(255, 215, 0, 0.45);
+      border-radius: 26px;
+      padding: 22px;
+      color: #fff;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.8);
+    }
+
+    .settings-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .settings-section {
+      margin-bottom: 18px;
+      background: rgba(255,255,255,0.05);
+      padding: 14px;
+      border-radius: 16px;
+    }
+
+    .settings-section h4 {
+      font-size: 14px;
+      color: #ffd700;
+      margin-bottom: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 580px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .lever-box { transform: scale(0.72); margin-left: -12px; }
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(0,0,0,0.35);
+      color: #fff;
+      font-size: 13px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #ffd700;
+    }
+
+    .quote-list {
+      max-height: 180px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .quote-item {
+      background: rgba(255,255,255,0.07);
+      padding: 8px 12px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      gap: 8px;
+    }
+
+    .del-btn {
+      background: rgba(239, 68, 68, 0.35);
+      color: #fecaca;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 9px;
+      cursor: pointer;
+    }
+    .credit { margin-top: 18px; text-align: center; color: var(--text-sub); font-size: 12px; line-height: 1.7; letter-spacing: 1.2px; font-weight: 700; }
+
+    /* Realism pack: depth, motion blur, landing bounce */
+    html { scroll-behavior: smooth; }
+    body { touch-action: pan-y; }
+    .reel-emoji { font-size: 56px; }
+    .reel-label { font-size: 17px; }
+    .spin-btn { font-size: 25px; padding: 18px 38px; }
+    .slot-machine { filter: drop-shadow(0 28px 42px rgba(0,0,0,.55)); }
+    .reels-window { position: relative; box-shadow: inset 0 18px 24px rgba(0,0,0,.45), inset 0 -18px 24px rgba(0,0,0,.45), inset 14px 0 20px rgba(0,0,0,.25), inset -14px 0 20px rgba(0,0,0,.25); }
+    .reel-col { background: linear-gradient(180deg, #d8d8d8 0%, #ffffff 22%, #ffffff 78%, #c9c9c9 100%); box-shadow: inset 0 10px 14px rgba(0,0,0,.28), inset 0 -10px 14px rgba(0,0,0,.28); }
+    .reel-col.spinning .reel-emoji { filter: blur(2.5px); animation: reelJitter .09s linear infinite; }
+    .reel-col.spinning .reel-label { filter: blur(1.5px); opacity: .75; }
+    body.skill-mode .reel-col.spinning .reel-emoji { filter: none; }
+    body.skill-mode .reel-col.spinning .reel-label { filter: none; opacity: 1; }
+    .mode-btn { font-size: 21px; font-weight: 900; padding: 17px 24px; min-height: 64px; border: 3px solid rgba(255,255,255,.9); border-radius: 999px; letter-spacing: .3px; }
+    .mode-btn.active { outline: 4px solid #ffd76a; outline-offset: 2px; }
+
+    .reel-strip { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-direction: column; will-change: transform; }
+    .reel-cell { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .reel-cell .reel-emoji { font-size: 56px; line-height: 1.1; }
+    body:not(.skill-mode) .reel-col.spinning .reel-strip { filter: blur(1.6px); }
+    .reel-col .reel-emoji, .reel-col .reel-label { position: relative; z-index: 0; }
+    .reel-strip { z-index: 1; }
+
+    .reel-cell { background: linear-gradient(180deg, #d8d8d8 0%, #ffffff 22%, #ffffff 78%, #c9c9c9 100%); }
+    .reel-col.has-strip > .reel-emoji, .reel-col.has-strip > .reel-label { visibility: hidden; }
+    .reel-col.spinning .reel-emoji { animation: none; }
+
+    /* Distinct theme personalities */
+    body.theme-casino .slot-machine { border-radius: 48px; }
+    body.theme-casino .reel-cell { background: linear-gradient(180deg, #cfe8d8 0%, #f4fff8 25%, #f4fff8 75%, #b9dcc6 100%); }
+    body.theme-classic .slot-machine { border: 5px solid #ffd700; border-radius: 26px; }
+    body.theme-classic .reel-cell { background: linear-gradient(180deg, #e8d9b0 0%, #fff8e1 25%, #fff8e1 75%, #d9c48a 100%); }
+    body.theme-classic .bulb { width: 14px; height: 14px; }
+    body.theme-wedding .slot-machine { border-radius: 60px 60px 36px 36px; }
+    body.theme-wedding .reel-cell { background: linear-gradient(180deg, #fbcfe8 0%, #fff5fa 25%, #fff5fa 75%, #f9a8d4 100%); }
+    body.theme-wedding .bulb { border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
+    body.theme-cyber .slot-machine { border-radius: 12px; border: 3px solid #22d3ee; }
+    body.theme-cyber .reel-col, body.theme-cyber .reel-cell { border-radius: 4px; }
+    body.theme-cyber .reel-cell { background: linear-gradient(180deg, #164e63 0%, #ecfeff 25%, #ecfeff 75%, #155e75 100%); }
+    body.theme-cyber .bulb { border-radius: 2px; }
+    .mode-row { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin: 18px auto 6px; padding: 0 10px; }
+
+    @keyframes reelJitter { 0% { transform: translateY(-5px); } 50% { transform: translateY(5px); } 100% { transform: translateY(-5px); } }
+    .reel-col.landed { animation: reelLand .45s cubic-bezier(.2,2.2,.4,1); }
+    @keyframes reelLand { 0% { transform: translateY(-14px); } 55% { transform: translateY(5px); } 78% { transform: translateY(-2px); } 100% { transform: translateY(0); } }
+    .lever-arm { transition: transform .5s cubic-bezier(.2,2.4,.4,1); }
+    .spin-btn { box-shadow: 0 8px 0 rgba(0,0,0,.35), 0 14px 24px rgba(0,0,0,.35); }
+    .spin-btn:active { transform: translateY(5px); box-shadow: 0 3px 0 rgba(0,0,0,.35), 0 8px 16px rgba(0,0,0,.35); }
+  </style>
+</head>
+<body class="theme-casino" onclick="autoUnlockAllEngines()">
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Clean Guest Top Bar -->
+  <div class="top-bar">
+    <div class="bar-group">
+      <button class="pill-btn active" id="btn-lang" onclick="toggleLang()" style="font-size:17px;font-weight:900;padding:12px 20px;border:2px solid #ffd76a;">🌐 ENGLISH / 中文</button>
+      <button class="pill-btn active" id="btn-sound" onclick="toggleAllSound()">🔊 <span data-i18n="soundOn">音樂語音: 開</span></button>
+    </div>
+  </div>
+
+
+  <div class="mode-row">
+    <button class="pill-btn mode-btn active" data-theme="casino" onclick="setTheme('casino', this)">🌿 Healing 翠綠</button>
+    <button class="pill-btn mode-btn" data-theme="classic" onclick="setTheme('classic', this)">🎰 Casino 經典</button>
+    <button class="pill-btn mode-btn" data-theme="wedding" onclick="setTheme('wedding', this)">💍 Wedding 浪漫</button>
+    <button class="pill-btn mode-btn" data-theme="cyber" onclick="setTheme('cyber', this)">⚡ Cyber 霓虹</button>
+  </div>
+
+
+  <div class="mode-row">
+    <button class="pill-btn mode-btn active" data-playmode="auto" onclick="setPlayMode('auto', this)">🎲 Auto 自動停</button>
+    <button class="pill-btn mode-btn" data-playmode="skill" onclick="setPlayMode('skill', this)">🎯 Skill 自己停</button>
+  </div>
+  <div id="skill-hint" style="display:none;text-align:center;font-size:19px;font-weight:900;color:#ffd76a;margin:8px auto;">👆 Tap each reel to stop it! 點轉輪，把它停下來!</div>
+
+  <!-- Main Slot Machine -->
+  <div class="machine-stage">
+    <div class="slot-machine" id="slot-machine">
+      <div class="machine-inner">
+        <div class="marquee-row" id="marquee-top"></div>
+
+        <div class="crown" id="secret-trigger">
+          <div class="crown-badge" id="event-badge">🥠 TODAY'S DOPAMINE FORTUNE ★ Ren Wei Shi</div>
+          <h1 data-i18n="title">幸運餅籤語老虎機</h1>
+        </div>
+
+        <div class="reels-window">
+          <div class="reel-col" id="reel-0" onclick="stopReel(0)" style="cursor:pointer;">
+            <div class="reel-emoji">🥠</div>
+            <div class="reel-label" data-i18n="reelReady1">好運蓄力</div>
+          </div>
+          <div class="reel-col" id="reel-1" onclick="stopReel(1)" style="cursor:pointer;">
+            <div class="reel-emoji">✨</div>
+            <div class="reel-label" data-i18n="reelReady2">驚喜待發</div>
+          </div>
+          <div class="reel-col" id="reel-2" onclick="stopReel(2)" style="cursor:pointer;">
+            <div class="reel-emoji">🎉</div>
+            <div class="reel-label" data-i18n="reelReady3">快樂滿格</div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="spin-btn" id="spin-btn" onclick="startSpin()">
+            🎰 <span data-i18n="spinBtn">拉動好運！</span>
+          </button>
+        </div>
+
+        <div style="text-align:center;font-size:16px;font-weight:800;color:#ffd76a;margin-top:10px;">🎁 拉桿有機會觸發 FREE SPIN ×5 免費連轉五次!</div>
+        <div id="free-spin-banner" style="display:none;text-align:center;font-size:30px;font-weight:900;color:#ffd76a;text-shadow:0 2px 12px rgba(0,0,0,.6);margin:14px auto;letter-spacing:1px;"></div>
+      <div class="result-card" id="result-card">
+          <div class="fortune-cookie" aria-hidden="true"><span class="cookie-half cookie-left">🥠</span><span class="cookie-half cookie-right">🥠</span></div>
+          <div class="result-tag" data-i18n="welcomeTag">今日專屬幸運籤</div>
+          <div class="result-quote" id="result-quote" data-i18n="welcomeQuote">點擊「拉動好運！」或拉桿，解鎖你的多巴胺驚喜金句！</div>
+          <div class="result-mission" id="result-mission" data-i18n="welcomeMission">💡 派對小任務：對身邊的人微笑一下，好運立刻翻倍！</div>
+          <div class="result-tools">
+            <button class="pill-btn" onclick="speakCurrent()">🔊 <span data-i18n="replayVoice">重聽語音</span></button>
+            <button class="pill-btn" onclick="playWinFanfare()">🎺 <span data-i18n="replayMusic">重播音樂</span></button>
+            <button class="pill-btn" onclick="saveFortune()">💾 <span data-i18n="saveFortune">保存籤文</span></button>
+            <button class="pill-btn" onclick="shareFortune()">↗ <span data-i18n="shareFortune">分享</span></button>
+          </div>
+        </div>
+
+
+        <div id="reward-card" style="display:none;margin:18px auto;padding:26px 22px;max-width:520px;border-radius:24px;background:linear-gradient(160deg,#fff8e1,#ffe9a8 55%,#ffd76a);border:4px solid #15803d;box-shadow:0 14px 40px rgba(21,128,61,.30);text-align:center;color:#1f2937;">
+          <div style="font-size:64px;line-height:1.1;">🏆🥠🎉</div>
+          <div style="font-size:30px;font-weight:900;letter-spacing:1px;margin:8px 0;">✨ BIG FORTUNE 今日大吉 ✨</div>
+          <div id="reward-quote" style="font-size:21px;font-weight:700;line-height:1.55;margin:12px 4px;"></div>
+          <div id="reward-numbers" style="font-size:20px;font-weight:900;letter-spacing:2px;margin:10px 0;"></div>
+          <div id="reward-date" style="font-size:15px;font-weight:600;opacity:.8;"></div>
+          <div style="font-size:15px;font-weight:800;margin-top:6px;">🥠 TODAY'S DOPAMINE FORTUNE · Created by Ren Wei Shi</div>
+          <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button class="pill-btn" onclick="downloadRewardCard()">🖼️ 保存卡片 Save Card</button>
+            <button class="pill-btn" onclick="printRewardCard()">🖨️ 打印 Print</button>
+          </div>
+        </div>
+        <div class="marquee-row bottom" id="marquee-bottom"></div>
+      </div>
+    </div>
+
+    <div class="lever-box" id="lever-box" role="button" aria-label="Pull the lever" onclick="startSpin()">
+      <div class="lever-track">
+        <div class="lever-arm" id="lever-arm">
+          <div class="lever-ball"></div>
+        </div>
+      </div>
+      <div class="lever-hint" data-i18n="pullLever">拉桿抽籤</div>
+    </div>
+  </div>
+
+  <div class="credit">🥠 Today's Dopamine Fortune<br>Rest your eyes, get things done.<br>Created by Ren Wei Shi<br>Version 1.0 · Open Source</div>
+
+  <!-- Host Settings Modal -->
+  <div class="settings-modal" id="settings-modal" onclick="if(event.target===this) closeSettings()">
+    <div class="settings-box">
+      <div class="settings-header">
+        <h3>⚙️ 主辦方一鍵客製化後台</h3>
+        <button class="pill-btn" onclick="closeSettings()">✕ 關閉</button>
+      </div>
+
+      <!-- Theme Switcher -->
+      <div class="settings-section">
+        <h4>🎨 1. 選擇現場視覺主題</h4>
+        <div class="grid-3">
+          <button class="pill-btn active" data-theme="casino" onclick="setTheme('casino', this)">🎰 豪華賭場金紅</button>
+          <button class="pill-btn" data-theme="wedding" onclick="setTheme('wedding', this)">💍 浪漫婚禮粉紫</button>
+          <button class="pill-btn" data-theme="cyber" onclick="setTheme('cyber', this)">⚡ 復古賽博霓虹</button>
+        </div>
+      </div>
+
+      <!-- Tempo & Voice Speed -->
+      <div class="settings-section">
+        <h4>🎚️ 2. 音樂節奏快慢 ＆ 語音語速調節</h4>
+        <div class="grid-2">
+          <div>
+            <div style="font-size:12px; margin-bottom:6px; display:flex; justify-content:space-between;">
+              <span>🎵 轉動音樂節奏</span>
+              <span id="music-rate-val">1.0x</span>
+            </div>
+            <input type="range" id="music-rate-slider" min="0.6" max="1.6" step="0.1" value="1.0" oninput="updateMusicTempo(this.value)" />
+          </div>
+          <div>
+            <div style="font-size:12px; margin-bottom:6px; display:flex; justify-content:space-between;">
+              <span>🗣️ 語音朗讀語速</span>
+              <span id="voice-rate-val">1.0x</span>
+            </div>
+            <input type="range" id="voice-rate-slider" min="0.7" max="1.5" step="0.05" value="1.0" oninput="updateVoiceRate(this.value)" />
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <button class="pill-btn active" onclick="previewTempoAndVoice()">🎧 試聽音樂與語音效果</button>
+        </div>
+      </div>
+
+      <!-- Event Name & VIP Code -->
+      <div class="settings-section">
+        <h4>🏆 3. 專屬活動名稱、新人/主角名字 ＆ 特等獎暗號</h4>
+        <div class="grid-3" style="margin-bottom:10px;">
+          <input type="text" id="cfg-event" value="FORTUNE COOKIE SLOT" placeholder="活動名稱" />
+          <input type="text" id="cfg-couple" value="Ren Wei Shi" placeholder="新人或主角名字" />
+          <input type="text" id="cfg-code" value="REST-YOUR-EYES" placeholder="特等獎暗號" />
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="pill-btn active" onclick="applyEventVariables()">🔄 套用並更新所有籤文</button>
+          <button class="pill-btn active" onclick="loadPreset('healing')">🌿 多巴胺治癒題庫</button>
+          <button class="pill-btn" onclick="loadPreset('wedding')">💒 浪漫婚禮題庫</button>
+          <button class="pill-btn" onclick="loadPreset('party')">🥳 幽默派對題庫</button>
+          <button class="pill-btn" onclick="loadPreset('corporate')">🏆 年會抽獎題庫</button>
+        </div>
+      </div>
+
+      <!-- Add Custom Quote -->
+      <div class="settings-section">
+        <h4>✏️ 4. 新增自訂中英文籤文</h4>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <input type="text" id="input-zh" placeholder="中文籤文（例：恭喜抽中現金紅包！）" />
+          <input type="text" id="input-en" placeholder="English quote (e.g., Cash Prize Winner!)" />
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <input type="text" id="input-mission-zh" placeholder="中文互動任務（選填）" />
+          <input type="text" id="input-mission-en" placeholder="English mission (optional)" />
+        </div>
+        <button class="pill-btn active" onclick="addCustomQuote()">➕ 新增至籤筒</button>
+        <div class="quote-list" id="quote-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ★ 這裡是寫死在預設籤文裡的專屬活動設定 ★
+    // =========================================================================
+    const DEFAULT_EVENT_CONFIG = {
+      eventNameZh: "FORTUNE COOKIE SLOT",
+      vipNamesZh: "Ren Wei Shi",
+      jackpotCode: "REST-YOUR-EYES",
+      defaultMusicRate: 1.0,
+      defaultVoiceRate: 1.0
+    };
+
+    // ================= DUAL-ENGINE AUDIO SYSTEM (WAV + WEB AUDIO BACKUP) =================
+    let audioUnlocked = false;
+    let soundEnabled = true;
+    let musicTempoRate = DEFAULT_EVENT_CONFIG.defaultMusicRate;
+    let voiceSpeedRate = DEFAULT_EVENT_CONFIG.defaultVoiceRate;
+    let audioCtx = null;
+    let synthLoopTimer = null;
+
+    function buildWavDataUri(notesSequence, tempoMs = 120) {
+      const sampleRate = 22050;
+      const samplesPerNote = Math.floor(sampleRate * (tempoMs / 1000));
+      const totalSamples = samplesPerNote * notesSequence.length;
+      const buffer = new ArrayBuffer(44 + totalSamples * 2);
+      const view = new DataView(buffer);
+
+      function writeStr(offset, str) {
+        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+      }
+
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + totalSamples * 2, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, totalSamples * 2, true);
+
+      let offset = 44;
+      for (let n = 0; n < notesSequence.length; n++) {
+        const freq = notesSequence[n];
+        for (let i = 0; i < samplesPerNote; i++) {
+          const t = i / sampleRate;
+          const env = Math.sin(Math.PI * (i / samplesPerNote));
+          let sample = 0;
+          if (freq > 0) {
+            sample = (
+              Math.sin(2 * Math.PI * freq * t) * 0.65 +
+              Math.sin(2 * Math.PI * (freq * 2) * t) * 0.25 +
+              Math.sin(2 * Math.PI * (freq * 0.5) * t) * 0.2
+            ) * env * 0.65;
+          }
+          const intSample = Math.max(-1, Math.min(1, sample)) * 32767;
+          view.setInt16(offset, intSample, true);
+          offset += 2;
+        }
+      }
+
+      const bytes = new Uint8Array(buffer);
+      let binary = '';
+      for (let i = 0; i < bytes.byteLength; i++) binary += String.fromCharCode(bytes[i]);
+      return 'data:audio/wav;base64,' + btoa(binary);
+    }
+
+    const spinNotes = [523.25, 659.25, 783.99, 1046.50, 783.99, 659.25, 587.33, 880.00];
+    const spinAudio = new Audio(buildWavDataUri(spinNotes, 125));
+    spinAudio.loop = true;
+    spinAudio.volume = 0.9;
+
+    const winNotes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50, 1318.51, 1567.98];
+    const winAudio = new Audio(buildWavDataUri(winNotes, 110));
+    winAudio.volume = 1.0;
+
+    const jackpotNotes = [1046.50, 1318.51, 1567.98, 2093.00, 1567.98, 2093.00, 2637.02, 2093.00, 1567.98, 1318.51, 1567.98, 2093.00, 3135.96, 2093.00];
+    const jackpotAudio = new Audio(buildWavDataUri(jackpotNotes, 170));
+    jackpotAudio.volume = 1.0;
+
+    const stopAudio = new Audio(buildWavDataUri([880.00, 1174.66], 70));
+    stopAudio.volume = 0.8;
+
+    function initWebAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+    }
+
+    function playWebAudioNote(freq, dur = 0.14, wave = 'triangle') {
+      if (!soundEnabled || !audioCtx) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = wave;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.34, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      } catch (e) {}
+    }
+
+    function autoUnlockAllEngines() {
+      if (audioUnlocked) return;
+      audioUnlocked = true;
+      initWebAudio();
+      // Silent warm-up for HTML5 audio
+      stopAudio.volume = 0.01;
+      stopAudio.play().then(() => {
+        stopAudio.pause();
+        stopAudio.currentTime = 0;
+        stopAudio.volume = 0.8;
+      }).catch(() => {});
+    }
+
+    function startSpinMusic() {
+      if (!soundEnabled) return;
+      initWebAudio();
+      spinAudio.currentTime = 0;
+      spinAudio.playbackRate = musicTempoRate;
+      spinAudio.play().catch(() => {});
+
+      // Backup Web Audio synthesizer groove in case WAV stream is paused
+      stopSynthLoop();
+      let step = 0;
+      const intervalMs = Math.round(125 / musicTempoRate);
+      synthLoopTimer = setInterval(() => {
+        const tn = themeSound().notes; playWebAudioNote(tn[step % tn.length], 0.12, themeSound().wave);
+        step++;
+      }, intervalMs);
+    }
+
+    function stopSpinMusic() {
+      spinAudio.pause();
+      spinAudio.currentTime = 0;
+      stopSynthLoop();
+    }
+
+    function stopSynthLoop() {
+      if (synthLoopTimer) {
+        clearInterval(synthLoopTimer);
+        synthLoopTimer = null;
+      }
+    }
+
+    function playWinFanfare() {
+      if (!soundEnabled) return;
+      initWebAudio();
+      winAudio.currentTime = 0;
+      winAudio.play().catch(() => {});
+      winNotes.forEach((n, i) => {
+        setTimeout(() => playWebAudioNote(n, 0.22), i * 85);
+      });
+    }
+
+    // ================= SPEECH SYNTHESIS =================
+    let currentLang = 'zh';
+    function speakText(text) {
+      if (!soundEnabled || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = currentLang === 'zh' ? 'zh-TW' : 'en-US';
+      utter.rate = voiceSpeedRate;
+      utter.pitch = 1.08;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakCurrent() {
+      if (currentResult) {
+        speakText(currentLang === 'zh' ? currentResult.zh : currentResult.en);
+      } else {
+        speakText(i18n[currentLang].welcomeQuote);
+      }
+    }
+
+    // ================= I18N & DATA =================
+    const i18n = {
+      zh: {
+        soundOn: '音樂語音: 開',
+        soundOff: '音樂語音: 關',
+        hostSetup: '主辦方設定',
+        title: '幸運餅籤',
+        reelReady1: '眼睛休息',
+        reelReady2: '音樂治癒',
+        reelReady3: '心就穩了',
+        spinBtn: '拉動好運！',
+        spinningBtn: '好運轉動中...',
+        welcomeTag: '今日專屬幸運籤',
+        welcomeQuote: '眼睛休息，事情照做。拉一下，抽一支今天的治癒籤。',
+        welcomeMission: '💡 今日小任務：看向遠方二十秒，讓眼睛鬆一鬆。',
+        replayVoice: '重聽語音',
+        replayMusic: '重播音樂',
+        saveFortune: '保存籤文',
+        shareFortune: '分享',
+        pullLever: '拉桿抽籤'
+      },
+      en: {
+        soundOn: 'Sound & Voice: ON',
+        soundOff: 'Sound & Voice: OFF',
+        hostSetup: 'Host Setup',
+        title: 'Dopamine Fortune',
+        reelReady1: 'Rest Eyes',
+        reelReady2: 'Heal with Music',
+        reelReady3: 'Feel Steady',
+        spinBtn: 'SPIN FOR LUCK!',
+        spinningBtn: 'SPINNING...',
+        welcomeTag: 'YOUR LUCKY FORTUNE',
+        welcomeQuote: 'Rest your eyes, get things done. Spin for today’s healing fortune.',
+        welcomeMission: '💡 Today’s quest: Look into the distance for twenty seconds and let your eyes relax.',
+        replayVoice: 'Replay Voice',
+        replayMusic: 'Replay Music',
+        saveFortune: 'Save Fortune',
+        shareFortune: 'Share',
+        pullLever: 'PULL LEVER'
+      }
+    };
+
+    const reelItems = [
+      { emoji: '👀', zh: '眼睛休息', en: 'Rest Eyes' },
+      { emoji: '🎻', zh: '音樂治癒', en: 'Music Healing' },
+      { emoji: '🌿', zh: '深呼吸', en: 'Deep Breath' },
+      { emoji: '☀️', zh: '曬曬太陽', en: 'Warm Sunlight' },
+      { emoji: '🚶', zh: '慢慢散步', en: 'Gentle Walk' },
+      { emoji: '💖', zh: '心就穩了', en: 'Steady Heart' },
+      { emoji: '🌙', zh: '今晚好眠', en: 'Sleep Well' },
+      { emoji: '🙏', zh: '心懷感恩', en: 'Gratitude' },
+      { emoji: '🥠', zh: '幸運餅乾', en: 'Fortune Cookie' },
+      { emoji: '💵', zh: '現金好運', en: 'Lucky Cash' },
+      { emoji: '🪙', zh: '金幣滿滿', en: 'Gold Coins' },
+      { emoji: '💎', zh: '閃亮寶石', en: 'Shiny Gem' }
+    ];
+
+    let currentPresetType = 'healing';
+    let fortunes = [];
+    let currentResult = null;
+    let isSpinning = false;
+
+    function buildPresetFortunes(type) {
+      const eventName = document.getElementById('cfg-event').value.trim() || DEFAULT_EVENT_CONFIG.eventNameZh;
+      const vipNames = document.getElementById('cfg-couple').value.trim() || DEFAULT_EVENT_CONFIG.vipNamesZh;
+      const jackpotCode = document.getElementById('cfg-code').value.trim() || DEFAULT_EVENT_CONFIG.jackpotCode;
+
+      document.getElementById('event-badge').textContent = `${eventName} ★ ${vipNames}`;
+
+      const rawTemplates = {
+        healing: [
+          {
+                    "zh": "眼睛休息，事情照做。慢一點，也是一種前進。",
+                    "en": "Rest your eyes, get things done. Moving slowly is still moving forward.",
+                    "missionZh": "💡 今日小任務：看向遠方二十秒，讓眼睛鬆一鬆。",
+                    "missionEn": "💡 Today’s quest: Look into the distance for twenty seconds."
+          },
+          {
+                    "zh": "音樂不用很大聲，心聽見就好。",
+                    "en": "Music does not need to be loud. It only needs to reach your heart.",
+                    "missionZh": "💡 今日小任務：閉上眼睛，完整聽完一首喜歡的曲子。",
+                    "missionEn": "💡 Today’s quest: Close your eyes and listen to one favorite piece from beginning to end."
+          },
+          {
+                    "zh": "今天不必把所有事情做完，先把自己照顧好。",
+                    "en": "You do not have to finish everything today. Take care of yourself first.",
+                    "missionZh": "💡 今日小任務：喝一杯溫水，慢慢喝，不要趕。",
+                    "missionEn": "💡 Today’s quest: Drink a glass of warm water slowly."
+          },
+          {
+                    "zh": "風會停，雲會散，心也會慢慢亮起來。",
+                    "en": "The wind will settle, the clouds will part, and your heart will brighten again.",
+                    "missionZh": "💡 今日小任務：到窗邊站一分鐘，看看天空。",
+                    "missionEn": "💡 Today’s quest: Stand by a window for one minute and look at the sky."
+          },
+          {
+                    "zh": "年紀不是退場，是把人生過得更有味道。",
+                    "en": "Age is not an exit. It is life gaining richer flavor.",
+                    "missionZh": "💡 今日小任務：想一件最近讓你開心的小事，笑一下。",
+                    "missionEn": "💡 Today’s quest: Think of one small happy moment from this week and smile."
+          },
+          {
+                    "zh": "好運常常藏在平常日子裡，等你慢慢發現。",
+                    "en": "Good luck often hides inside ordinary days, waiting to be noticed.",
+                    "missionZh": "💡 今日小任務：給家人或朋友發一句溫暖的話。",
+                    "missionEn": "💡 Today’s quest: Send a warm message to family or a friend."
+          },
+          {
+                    "zh": "肩膀放鬆，眉頭放鬆，今天先對自己溫柔一點。",
+                    "en": "Relax your shoulders and soften your brow. Be gentle with yourself today.",
+                    "missionZh": "💡 今日小任務：慢慢轉動肩膀五次，深呼吸。",
+                    "missionEn": "💡 Today’s quest: Roll your shoulders five times and breathe deeply."
+          },
+          {
+                    "zh": "一首曲子，一杯茶，一段安靜，就是很好的日子。",
+                    "en": "One melody, one cup of tea, and a quiet moment can make a beautiful day.",
+                    "missionZh": "💡 今日小任務：泡一杯喜歡的飲品，安靜坐三分鐘。",
+                    "missionEn": "💡 Today’s quest: Make a favorite drink and sit quietly for three minutes."
+          },
+          {
+                    "zh": "你走過的路，都變成了今天的底氣。",
+                    "en": "Every road you have walked has become part of your strength today.",
+                    "missionZh": "💡 今日小任務：對自己說一句：我已經做得很好了。",
+                    "missionEn": "💡 Today’s quest: Tell yourself: I have already done very well."
+          },
+          {
+                    "zh": "心若安靜，世界就不那麼吵。",
+                    "en": "When the heart is quiet, the world feels less noisy.",
+                    "missionZh": "💡 今日小任務：放下手機五分鐘，只聽周圍的聲音。",
+                    "missionEn": "💡 Today’s quest: Put your phone down for five minutes and simply listen."
+          },
+          {
+                    "zh": "今天的陽光，是生活送來的小禮物。",
+                    "en": "Today’s sunlight is a small gift from life.",
+                    "missionZh": "💡 今日小任務：到有陽光的地方站一會兒。",
+                    "missionEn": "💡 Today’s quest: Spend a little time where the sunlight can reach you."
+          },
+          {
+                    "zh": "睡個好覺，是明天最好的開始。",
+                    "en": "A good night’s sleep is the best beginning for tomorrow.",
+                    "missionZh": "💡 今日小任務：今晚提前半小時放下手機。",
+                    "missionEn": "💡 Today’s quest: Put your phone away thirty minutes earlier tonight."
+          },
+          {
+                    "zh": "快樂不用等大日子，小小一點就夠。",
+                    "en": "Happiness does not need a big occasion. A little is enough.",
+                    "missionZh": "💡 今日小任務：吃一口喜歡的食物，慢慢品嚐。",
+                    "missionEn": "💡 Today’s quest: Take one bite of a favorite food and savor it slowly."
+          },
+          {
+                    "zh": "你不需要證明什麼，存在本身就很珍貴。",
+                    "en": "You do not need to prove anything. Your presence itself is precious.",
+                    "missionZh": "💡 今日小任務：摸摸自己的手，感謝它陪你這麼多年。",
+                    "missionEn": "💡 Today’s quest: Hold your own hand and thank it for carrying you through the years."
+          },
+          {
+                    "zh": "慢慢來，春天不會因為你著急就早到。",
+                    "en": "Take your time. Spring will not arrive sooner because you hurry.",
+                    "missionZh": "💡 今日小任務：今天只選一件小事，慢慢做好。",
+                    "missionEn": "💡 Today’s quest: Choose one small thing today and do it slowly and well."
+          },
+          {
+                    "zh": "把煩惱放低一點，把音樂開大一點。",
+                    "en": "Turn your worries down a little and turn the music up.",
+                    "missionZh": "💡 今日小任務：播放一首老歌，跟著哼幾句。",
+                    "missionEn": "💡 Today’s quest: Play an old favorite song and hum along."
+          },
+          {
+                    "zh": "願你眼裡有光，心裡有歌，腳下有路。",
+                    "en": "May your eyes hold light, your heart hold music, and your feet find their road.",
+                    "missionZh": "💡 今日小任務：出門慢慢走十分鐘，不趕路。",
+                    "missionEn": "💡 Today’s quest: Take a gentle ten-minute walk with no hurry."
+          },
+          {
+                    "zh": "多巴胺不是刺激，是心裡悄悄開花。",
+                    "en": "Dopamine is not just excitement. It is a quiet flower blooming in the heart.",
+                    "missionZh": "💡 今日小任務：分享這支籤，送一點好心情給別人。",
+                    "missionEn": "💡 Today’s quest: Share this fortune and pass a little joy to someone else."
+          }
+],
+        wedding: [
+          {
+            zh: `歡迎來到「${eventName}」！${vipNames} 感謝你來見證我們最幸福的今天！`,
+            en: `Welcome to ${eventName}! ${vipNames} thank you for celebrating our love today!`,
+            missionZh: `💡 婚禮任務：向 ${vipNames} 比出大愛心並送上祝福！`,
+            missionEn: `💡 Wedding Quest: Send a big heart gesture to ${vipNames}!`
+          },
+          {
+            zh: `【特等獎彩蛋】恭喜抽中 ${vipNames} 專屬祝福暗號「${jackpotCode}」！憑此畫面找新人兌換神秘好禮！`,
+            en: `[JACKPOT CODE] You unlocked ${vipNames}'s secret code "${jackpotCode}"! Show this screen to claim your prize!`,
+            missionZh: `💡 領獎任務：大聲喊出「${vipNames} 百年好合」並截圖保存！`,
+            missionEn: `💡 Prize Quest: Cheer "Congrats ${vipNames}!" and screenshot this code!`
+          },
+          {
+            zh: `悄悄告訴你，${vipNames} 今天偷偷誇你是「${eventName}」全場顏值最高的賓客！`,
+            en: `Psst! ${vipNames} secretly voted you the best-dressed guest at ${eventName}!`,
+            missionZh: `💡 婚禮任務：與同桌賓客一起舉杯為 ${vipNames} 乾杯！`,
+            missionEn: `💡 Wedding Quest: Raise a glass with your table to toast ${vipNames}!`
+          },
+          {
+            zh: `別只顧著吃喜糖，下一對像 ${vipNames} 一樣甜蜜幸福的幸運兒就是你！`,
+            en: `Save room for cake—you are next in line for a sweet romance like ${vipNames}!`,
+            missionZh: `💡 婚禮任務：對身邊的人微笑一下，桃花與好運立刻翻倍！`,
+            missionEn: `💡 Wedding Quest: Smile at someone nearby to double your luck!`
+          }
+        ],
+        party: [
+          {
+            zh: `歡迎來到「${eventName}」！這塊幸運餅乾零卡路里，今天由 ${vipNames} 宣布為你的快樂免罪日！`,
+            en: `Welcome to ${eventName}! Zero calories today—${vipNames} declare this your guilt-free fun day!`,
+            missionZh: `💡 派對任務：立刻舉杯與右手邊的朋友乾一杯！`,
+            missionEn: `💡 Party Quest: Clink glasses with the person on your right!`
+          },
+          {
+            zh: `【全場大獎】恭喜解鎖「${eventName}」隱藏版特等獎暗號「${jackpotCode}」！快找 ${vipNames} 領取驚喜！`,
+            en: `[GRAND PRIZE] You unlocked the secret code "${jackpotCode}" at ${eventName}! Show ${vipNames} to claim your gift!`,
+            missionZh: `💡 領獎任務：大聲唸出暗號「${jackpotCode}」讓全場羨慕一下！`,
+            missionEn: `💡 Prize Quest: Shout "${jackpotCode}" to claim your VIP reward!`
+          },
+          {
+            zh: `別算命了，你在「${eventName}」的運勢只有兩個字：暴富！`,
+            en: `Forget horoscopes—your forecast at ${eventName} is 100% pure jackpot energy!`,
+            missionZh: `💡 派對任務：與 ${vipNames} 合照一張並擺出最自信的微笑！`,
+            missionEn: `💡 Party Quest: Snap a confident selfie with ${vipNames}!`
+          }
+        ],
+        corporate: [
+          {
+            zh: `【特等獎中獎籤】恭喜在「${eventName}」抽中頭獎暗號「${jackpotCode}」！請立即上台向 ${vipNames} 兌獎！`,
+            en: `[TOP WINNER] You hit the jackpot code "${jackpotCode}" at ${eventName}! Present this to ${vipNames}!`,
+            missionZh: `💡 榮耀任務：大聲喊出「今年業績長紅」領取特等大獎！`,
+            missionEn: `💡 Winner Quest: Cheer "Best Year Ahead!" to claim your prize!`
+          },
+          {
+            zh: `感謝與 ${vipNames} 並肩同行！在「${eventName}」抽中此籤，代表你下個專案必將大獲全勝！`,
+            en: `Thank you for shining with ${vipNames}! Big breakthroughs are heading your way after ${eventName}!`,
+            missionZh: `💡 團隊任務：與身邊的夥伴握手互相打氣！`,
+            missionEn: `💡 Team Quest: Shake hands with a teammate and wish them success!`
+          }
+        ]
+      };
+
+      return rawTemplates[type] || rawTemplates.wedding;
+    }
+
+    // ================= SPIN ENGINE =================
+    function initMarquee() {
+      const top = document.getElementById('marquee-top');
+      const bottom = document.getElementById('marquee-bottom');
+      for (let i = 0; i < 14; i++) {
+        const b1 = document.createElement('div');
+        b1.className = 'bulb' + (i % 2 === 0 ? ' lit' : '');
+        top.appendChild(b1);
+
+        const b2 = document.createElement('div');
+        b2.className = 'bulb' + (i % 2 === 1 ? ' lit' : '');
+        bottom.appendChild(b2);
+      }
+      setInterval(() => {
+        document.querySelectorAll('.bulb').forEach(b => b.classList.toggle('lit'));
+      }, 420);
+    }
+
+    let freeSpinsLeft = 0;
+    let inFreeSpinRun = false;
+    function showFreeSpinBanner(text) {
+      const b = document.getElementById('free-spin-banner');
+      if (!b) return;
+      b.textContent = text;
+      b.style.display = text ? 'block' : 'none';
+    }
+
+
+    // ===== Rolling reel engine: real drums, not flashcards =====
+    let reelState = [null, null, null];
+    let reelRaf = null, reelLastTs = 0;
+    function buildStrip(idx) {
+      const reelEl = document.getElementById(`reel-${idx}`);
+      const H = reelEl.clientHeight || 126;
+      const old = reelEl.querySelector('.reel-strip');
+      if (old) old.remove();
+      const strip = document.createElement('div');
+      strip.className = 'reel-strip';
+      for (let r = 0; r < 4; r++) {
+        reelItems.forEach(item => {
+          const cell = document.createElement('div');
+          cell.className = 'reel-cell';
+          cell.style.height = H + 'px';
+          cell.innerHTML = `<div class="reel-emoji">${item.emoji}</div><div class="reel-label">${currentLang === 'zh' ? item.zh : item.en}</div>`;
+          strip.appendChild(cell);
+        });
+      }
+      reelEl.appendChild(strip);
+      reelEl.classList.add('has-strip');
+      const cycle = reelItems.length * H;
+      const prev = reelState[idx];
+      reelState[idx] = { el: reelEl, strip, H, cycle, pos: prev ? prev.pos % cycle : Math.random() * cycle,
+        vel: 0, mode: 'idle', startPos: 0, target: 0, startTime: 0, dur: 0, final: null, onDone: null };
+      applyStrip(idx);
+    }
+    function applyStrip(idx) {
+      const st = reelState[idx];
+      st.strip.style.transform = `translateY(${-st.pos}px)`;
+    }
+    function reelTick(ts) {
+      const dt = Math.min(0.05, (ts - reelLastTs) / 1000 || 0.016);
+      reelLastTs = ts;
+      let active = false;
+      reelState.forEach((st, idx) => {
+        if (!st) return;
+        if (st.mode === 'spin') {
+          active = true;
+          st.pos = (st.pos + st.vel * dt) % st.cycle;
+          applyStrip(idx);
+        } else if (st.mode === 'stopping') {
+          active = true;
+          const p = Math.min(1, (performance.now() - st.startTime) / st.dur);
+          const e = 1 - Math.pow(1 - p, 3);
+          st.pos = st.startPos + (st.target - st.startPos) * e;
+          applyStrip(idx);
+          if (p >= 1) {
+            st.mode = 'idle';
+            st.pos = st.pos % st.cycle;
+            applyStrip(idx);
+            st.el.classList.remove('spinning');
+            st.el.classList.add('landed');
+            setTimeout(() => st.el.classList.remove('landed'), 480);
+            playThunk();
+            const cb = st.onDone; st.onDone = null;
+            if (cb) cb(st.final);
+          }
+        }
+      });
+      reelRaf = active ? requestAnimationFrame(reelTick) : null;
+    }
+    function ensureReelLoop() {
+      if (!reelRaf) { reelLastTs = performance.now(); reelRaf = requestAnimationFrame(reelTick); }
+    }
+    function spinReel(idx, vel) {
+      buildStrip(idx);
+      const st = reelState[idx];
+      st.mode = 'spin'; st.vel = vel;
+      ensureReelLoop();
+    }
+    function brakeReel(idx, finalItem, dur, extraCycles, onDone) {
+      const st = reelState[idx];
+      if (!st || st.mode !== 'spin') return;
+      const k = reelItems.indexOf(finalItem);
+      const aligned = k * st.H;
+      let delta = (aligned - st.pos) % st.cycle;
+      if (delta < 0) delta += st.cycle;
+      st.startPos = st.pos;
+      st.target = st.pos + delta + extraCycles * st.cycle;
+      st.startTime = performance.now();
+      st.dur = dur;
+      st.final = finalItem;
+      st.onDone = onDone;
+      st.mode = 'stopping';
+      ensureReelLoop();
+    }
+    function playThunk() {
+      if (!soundEnabled) return;
+      try {
+        stopAudio.currentTime = 0; stopAudio.play().catch(() => {});
+      } catch (e) {}
+      if (!audioCtx) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(themeSound().thunk, now);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(40, themeSound().thunk * 0.36), now + 0.16);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.55, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 0.25);
+        playWebAudioNote(987.77, 0.12);
+      } catch (e) {}
+    }
+    // Skill mode: the player taps each reel to stop it, one by one.
+    let playMode = 'auto';
+    let skillIntervals = null;
+    let skillFinals = [];
+    let skillStopped = 0;
+    let skillTimer = null;
+    function setPlayMode(mode, btn) {
+      playMode = mode;
+      document.body.classList.toggle('skill-mode', mode === 'skill');
+      document.querySelectorAll('[data-playmode]').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      try { localStorage.setItem('fortune-play-mode', mode); } catch (e) {}
+    }
+    function startSkillSpin(reels) {
+      skillFinals = [];
+      skillStopped = 0;
+      skillIntervals = true;
+      document.getElementById('skill-hint').style.display = 'block';
+      [0, 1, 2].forEach(i => spinReel(i, 780 + i * 60));
+      clearTimeout(skillTimer);
+      skillTimer = setTimeout(() => { [0, 1, 2].forEach(i => stopReel(i)); }, 20000);
+    }
+    function stopReel(idx) {
+      if (!skillIntervals || skillFinals[idx]) return;
+      const st = reelState[idx];
+      if (!st || st.mode !== 'spin') return;
+      // The drum brakes over a short distance, like grabbing it: final symbol is
+      // whichever one your timing brings to the window.
+      const travel = st.vel * 0.24;
+      const k = Math.round((st.pos + travel) / st.H) % reelItems.length;
+      const item = reelItems[k];
+      skillFinals[idx] = item;
+      brakeReel(idx, item, 420, 0, (finalItem) => {
+        const reelEl = document.getElementById(`reel-${idx}`);
+        reelEl.querySelector('.reel-emoji').textContent = finalItem.emoji;
+        reelEl.querySelector('.reel-label').textContent = currentLang === 'zh' ? finalItem.zh : finalItem.en;
+        reelEl.dataset.emoji = finalItem.emoji;
+        skillStopped++;
+        if (skillStopped === 3) {
+          clearTimeout(skillTimer);
+          skillIntervals = null;
+          document.getElementById('skill-hint').style.display = 'none';
+          stopSpinMusic();
+          finishSpin(skillFinals.every(it => it && it.emoji === skillFinals[0].emoji));
+        }
+      });
+    }
+    function startSpin() {
+      if (isSpinning) return;
+      isSpinning = true;
+
+      autoUnlockAllEngines();
+      startSpinMusic();
+
+      const spinBtn = document.getElementById('spin-btn');
+      const lever = document.getElementById('lever-box');
+      const machine = document.getElementById('slot-machine');
+
+      spinBtn.disabled = true;
+      spinBtn.innerHTML = `🎰 <span>${i18n[currentLang].spinningBtn}</span>`;
+
+      document.getElementById('result-card').classList.remove('cracked');
+      hideRewardCard();
+      lever.classList.add('pulled');
+      setTimeout(() => lever.classList.remove('pulled'), 450);
+
+      const reels = [0, 1, 2].map(i => document.getElementById(`reel-${i}`));
+      reels.forEach(r => r.classList.add('spinning'));
+      if (playMode === 'skill') { startSkillSpin(reels); return; }
+
+      [0, 1, 2].forEach(i => spinReel(i, 1650 + i * 150));
+      const stopTimes = [1150, 1750, 2350];
+      const jackpotSpin = Math.random() < 0.25;
+      const jackpotItem = reelItems[Math.floor(Math.random() * reelItems.length)];
+      const finalItems = [];
+      stopTimes.forEach((time, idx) => {
+        setTimeout(() => {
+          const finalItem = jackpotSpin ? jackpotItem : reelItems[Math.floor(Math.random() * reelItems.length)];
+          finalItems[idx] = finalItem;
+          brakeReel(idx, finalItem, 780, 1, (landedItem) => {
+            reels[idx].querySelector('.reel-emoji').textContent = landedItem.emoji;
+            reels[idx].querySelector('.reel-label').textContent = currentLang === 'zh' ? landedItem.zh : landedItem.en;
+            if (idx === 2) {
+              stopSpinMusic();
+              finishSpin(finalItems.length === 3 && finalItems.every(item => item && item.emoji === finalItems[0].emoji));
+            }
+          });
+        }, time);
+      });
+    }
+
+    function playJackpotMusic() {
+      if (!soundEnabled) return;
+      initWebAudio();
+      jackpotAudio.currentTime = 0;
+      jackpotAudio.play().catch(() => {});
+      // Original bell melody composed for this page; no sampled or copyrighted music.
+      const melody = [1046.5, 1318.5, 1568, 2093, 1568, 2093, 2637, 2093, 1568, 1318.5, 1568, 2093, 3136];
+      melody.forEach((baseFreq, i) => {
+        const freq = baseFreq * themeSound().jackpotScale;
+        setTimeout(() => {
+          playWebAudioNote(freq, 0.42);
+          playWebAudioNote(freq / 2, 0.5);
+        }, i * 165);
+      });
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        setTimeout(() => playWebAudioNote(freq, 0.7), 300 + i * 420);
+      });
+    }
+
+    function finishSpin(isJackpot = false) {
+      isSpinning = false;
+      const spinBtn = document.getElementById('spin-btn');
+      const machine = document.getElementById('slot-machine');
+      const card = document.getElementById('result-card');
+
+      spinBtn.disabled = false;
+      spinBtn.innerHTML = `🎰 <span>${i18n[currentLang].spinBtn}</span>`;
+
+      machine.classList.add('shake');
+      setTimeout(() => machine.classList.remove('shake'), 500);
+
+      currentResult = fortunes[Math.floor(Math.random() * fortunes.length)];
+      const lucky = new Set();
+      while (lucky.size < 6) lucky.add(1 + Math.floor(Math.random() * 49));
+      currentResult = { ...currentResult, luckyNumbers: [...lucky].sort((a, b) => a - b) };
+      renderResult();
+
+      card.classList.remove('pop');
+      void card.offsetWidth;
+      card.classList.add('pop');
+      card.classList.add('cracked');
+
+      if (isJackpot) {
+        machine.classList.add('jackpot');
+        setTimeout(() => machine.classList.remove('jackpot'), 3400);
+        document.querySelector('.result-tag').textContent = currentLang === 'zh' ? '✨ 今日大吉 ✨' : '✨ BIG FORTUNE ✨';
+        playJackpotMusic();
+        launchConfetti();
+        setTimeout(launchConfetti, 650);
+        setTimeout(launchConfetti, 1300);
+        showRewardCard();
+      } else {
+        document.querySelector('.result-tag').textContent = currentLang === 'zh' ? '今日專屬幸運籤' : 'Your Fortune Today';
+        playWinFanfare();
+        launchConfetti();
+      }
+
+      setTimeout(() => {
+        speakCurrent();
+      }, isJackpot ? 2600 : 420);
+
+      // FREE SPIN bonus: manual spins can trigger 5 automatic spins.
+      if (freeSpinsLeft > 0) {
+        freeSpinsLeft--;
+        showFreeSpinBanner(`🎁 FREE SPIN! 免費轉 ${freeSpinsLeft + 1} / 5`);
+        setTimeout(() => {
+          if (freeSpinsLeft === 0) { inFreeSpinRun = false; setTimeout(() => showFreeSpinBanner(''), 1600); }
+          startSpin();
+        }, isJackpot ? 3400 : 2400);
+      } else if (!inFreeSpinRun && Math.random() < 0.12) {
+        inFreeSpinRun = true;
+        freeSpinsLeft = 5;
+        showFreeSpinBanner('🎁 FREE SPIN ×5! 免費轉五次!');
+        playJackpotMusic();
+        launchConfetti();
+        setTimeout(() => { freeSpinsLeft--; showFreeSpinBanner('🎁 FREE SPIN! 免費轉 5 / 5'); startSpin(); }, 2200);
+      }
+    }
+
+    function renderResult() {
+      if (!currentResult) return;
+      const quoteEl = document.getElementById('result-quote');
+      quoteEl.textContent = currentLang === 'zh' ? currentResult.zh : currentResult.en;
+      const sub = document.createElement('div');
+      sub.style.cssText = 'font-size:15px;font-weight:600;opacity:0.78;margin-top:8px;line-height:1.45;';
+      sub.textContent = currentLang === 'zh' ? currentResult.en : currentResult.zh;
+      quoteEl.appendChild(sub);
+      if (currentResult.luckyNumbers) {
+        const nums = document.createElement('div');
+        nums.style.cssText = 'font-size:17px;font-weight:900;letter-spacing:2px;margin-top:10px;color:#166534;';
+        nums.textContent = `🍀 Lucky Numbers 幸運號碼: ${currentResult.luckyNumbers.join(' · ')}`;
+        quoteEl.appendChild(nums);
+      }
+
+      const missionEl = document.getElementById('result-mission');
+      const missionText = currentLang === 'zh' ? currentResult.missionZh : currentResult.missionEn;
+      if (missionText) {
+        missionEl.style.display = 'inline-block';
+        missionEl.textContent = missionText;
+      } else {
+        missionEl.style.display = 'none';
+      }
+    }
+
+    // ================= CONTROLS & MODAL =================
+    function toggleLang() {
+      currentLang = currentLang === 'zh' ? 'en' : 'zh';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
+      });
+      applyLanguage();
+      saveState();
+    }
+
+    function toggleAllSound() {
+      soundEnabled = !soundEnabled;
+      if (!soundEnabled) {
+        stopSpinMusic();
+        winAudio.pause();
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      } else {
+        autoUnlockAllEngines();
+      }
+      updateSoundBtn();
+      saveState();
+    }
+
+    function updateSoundBtn() {
+      const btn = document.getElementById('btn-sound');
+      btn.classList.toggle('active', soundEnabled);
+      btn.querySelector('span').textContent = soundEnabled ? i18n[currentLang].soundOn : i18n[currentLang].soundOff;
+    }
+
+    function openSettings() {
+      document.getElementById('settings-modal').classList.add('open');
+      renderQuoteList();
+    }
+
+    function closeSettings() {
+      document.getElementById('settings-modal').classList.remove('open');
+    }
+
+
+    // Each theme has its own sound personality.
+    let currentTheme = 'casino';
+    const THEME_SOUND = {
+      casino:  { notes: [523.25, 587.33, 659.25, 783.99, 659.25, 587.33], thunk: 140, wave: 'sine',     jackpotScale: 1 },
+      classic: { notes: [880, 1046.5, 1318.5, 1568, 1318.5, 1046.5],    thunk: 105, wave: 'triangle', jackpotScale: 1.26 },
+      wedding: { notes: [659.25, 783.99, 987.77, 1174.66, 987.77, 783.99], thunk: 185, wave: 'sine',  jackpotScale: 1.12 },
+      cyber:   { notes: [440, 554.37, 659.25, 880, 1108.7, 880],        thunk: 85,  wave: 'square',   jackpotScale: 0.84 }
+    };
+    function themeSound() { return THEME_SOUND[currentTheme] || THEME_SOUND.casino; }
+    function setTheme(theme, btn) {
+      currentTheme = theme;
+      document.body.className = `theme-${theme}`;
+      try { autoUnlockAllEngines(); themeSound().notes.slice(0, 4).forEach((n, i) => setTimeout(() => playWebAudioNote(n, 0.22, themeSound().wave), i * 110)); } catch (e) {}
+      document.body.classList.toggle('skill-mode', playMode === 'skill');
+      document.querySelectorAll('[data-theme]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      saveState();
+    }
+
+    function updateMusicTempo(val) {
+      musicTempoRate = parseFloat(val);
+      spinAudio.playbackRate = musicTempoRate;
+      document.getElementById('music-rate-val').textContent = `${musicTempoRate.toFixed(1)}x`;
+      saveState();
+    }
+
+    function updateVoiceRate(val) {
+      voiceSpeedRate = parseFloat(val);
+      document.getElementById('voice-rate-val').textContent = `${voiceSpeedRate.toFixed(2)}x`;
+      saveState();
+    }
+
+    function previewTempoAndVoice() {
+      startSpinMusic();
+      setTimeout(() => {
+        if (!isSpinning) stopSpinMusic();
+      }, 1300);
+      speakText(currentLang === 'zh' ? '音樂與語音測試正常，祝你好運！' : 'Music and voice ready! Good luck!');
+    }
+
+    function applyEventVariables() {
+      fortunes = buildPresetFortunes(currentPresetType);
+      renderQuoteList();
+      saveState();
+      playWebAudioNote(1046.5, 0.16);
+    }
+
+    function loadPreset(type) {
+      currentPresetType = type;
+      fortunes = buildPresetFortunes(type);
+      renderQuoteList();
+      saveState();
+      playWebAudioNote(880, 0.15);
+    }
+
+    function addCustomQuote() {
+      const zh = document.getElementById('input-zh').value.trim();
+      const en = document.getElementById('input-en').value.trim();
+      const mZh = document.getElementById('input-mission-zh').value.trim();
+      const mEn = document.getElementById('input-mission-en').value.trim();
+      if (!zh && !en) return;
+
+      fortunes.unshift({
+        zh: zh || en,
+        en: en || zh,
+        missionZh: mZh ? `💡 ${mZh}` : '',
+        missionEn: mEn ? `💡 ${mEn}` : ''
+      });
+
+      document.getElementById('input-zh').value = '';
+      document.getElementById('input-en').value = '';
+      document.getElementById('input-mission-zh').value = '';
+      document.getElementById('input-mission-en').value = '';
+      renderQuoteList();
+      saveState();
+    }
+
+    function deleteQuote(idx) {
+      if (fortunes.length <= 1) return;
+      fortunes.splice(idx, 1);
+      renderQuoteList();
+      saveState();
+    }
+
+    function renderQuoteList() {
+      const list = document.getElementById('quote-list');
+      list.innerHTML = '';
+      fortunes.forEach((q, idx) => {
+        const div = document.createElement('div');
+        div.className = 'quote-item';
+        div.innerHTML = `
+          <div><strong>${q.zh}</strong><br/><span style="opacity:0.75">${q.en}</span></div>
+          <button class="del-btn" onclick="deleteQuote(${idx})">✕</button>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    // ================= CONFETTI =================
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#ffd700', '#ff4d6d', '#00f5d4', '#fee440', '#9b5de5', '#ffffff'];
+      const particles = Array.from({ length: 170 }, () => ({
+        x: canvas.width / 2 + (Math.random() - 0.5) * canvas.width * 0.7,
+        y: canvas.height / 2,
+        vx: (Math.random() - 0.5) * 16,
+        vy: (Math.random() - 1) * 15 - 3,
+        size: Math.random() * 11 + 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 12
+      }));
+
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.42;
+          p.rot += p.vRot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 140) requestAnimationFrame(animate);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      animate();
+    }
+
+
+    // ================= FORTUNE COOKIE SLOT SAVE / SHARE / HIDDEN SETTINGS =================
+    const STORAGE_KEY = 'dopamine-fortune-slot-v1';
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          fortunes, currentPresetType, currentLang, soundEnabled,
+          musicTempoRate, voiceSpeedRate,
+          theme: document.body.className,
+          event: document.getElementById('cfg-event').value,
+          couple: document.getElementById('cfg-couple').value,
+          code: document.getElementById('cfg-code').value
+        }));
+      } catch (e) {}
+    }
+    function applyLanguage() {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
+      });
+      updateSoundBtn();
+      renderResult();
+    }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const state = JSON.parse(raw);
+        if (Array.isArray(state.fortunes) && state.fortunes.length) fortunes = state.fortunes;
+        if (state.currentPresetType) currentPresetType = state.currentPresetType;
+        if (state.currentLang) currentLang = state.currentLang;
+        if (typeof state.soundEnabled === 'boolean') soundEnabled = state.soundEnabled;
+        if (state.musicTempoRate) { musicTempoRate = state.musicTempoRate; document.getElementById('music-rate-slider').value = musicTempoRate; document.getElementById('music-rate-val').textContent = `${musicTempoRate.toFixed(1)}x`; }
+        if (state.voiceSpeedRate) { voiceSpeedRate = state.voiceSpeedRate; document.getElementById('voice-rate-slider').value = voiceSpeedRate; document.getElementById('voice-rate-val').textContent = `${voiceSpeedRate.toFixed(2)}x`; }
+        if (state.theme) document.body.className = state.theme;
+        if (state.event) document.getElementById('cfg-event').value = state.event;
+        if (state.couple) document.getElementById('cfg-couple').value = state.couple;
+        if (state.code) document.getElementById('cfg-code').value = state.code;
+        document.getElementById('event-badge').textContent = `${document.getElementById('cfg-event').value} ★ ${document.getElementById('cfg-couple').value}`;
+        applyLanguage();
+      } catch (e) {}
+    }
+    function fortuneText() {
+      const quote = document.getElementById('result-quote').textContent;
+      const mission = document.getElementById('result-mission').textContent;
+      return `🥠 Today's Dopamine Fortune\nRest your eyes, get things done.\n\n${quote}\n${mission}\n\nCreated by Ren Wei Shi`;
+    }
+
+    // Jackpot reward card: a keepsake the player can save as a picture or print.
+    let lastJackpot = null;
+    function showRewardCard() {
+      lastJackpot = { ...currentResult, date: new Date() };
+      const card = document.getElementById('reward-card');
+      if (!card) return;
+      document.getElementById('reward-quote').textContent =
+        (currentLang === 'zh' ? currentResult.zh : currentResult.en) + '  ' +
+        (currentLang === 'zh' ? currentResult.en : currentResult.zh);
+      document.getElementById('reward-numbers').textContent =
+        '🍀 Lucky Numbers: ' + (currentResult.luckyNumbers || []).join(' · ');
+      document.getElementById('reward-date').textContent =
+        lastJackpot.date.toLocaleDateString(currentLang === 'zh' ? 'zh-TW' : 'en-US',
+          { year: 'numeric', month: 'long', day: 'numeric' });
+      card.style.display = 'block';
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    function hideRewardCard() {
+      const card = document.getElementById('reward-card');
+      if (card) card.style.display = 'none';
+    }
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = String(text).split(/\s+/);
+      let line = '';
+      for (const w of words) {
+        const test = line ? line + ' ' + w : w;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          ctx.fillText(line, x, y); y += lineHeight; line = w;
+        } else line = test;
+      }
+      if (line) { ctx.fillText(line, x, y); y += lineHeight; }
+      return y;
+    }
+    function downloadRewardCard() {
+      if (!lastJackpot) return;
+      const c = document.createElement('canvas');
+      c.width = 1080; c.height = 1350;
+      const ctx = c.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 0, 1350);
+      g.addColorStop(0, '#fff8e1'); g.addColorStop(0.55, '#ffe9a8'); g.addColorStop(1, '#ffd76a');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1350);
+      ctx.strokeStyle = '#15803d'; ctx.lineWidth = 18;
+      ctx.strokeRect(36, 36, 1008, 1278);
+      ctx.fillStyle = '#1f2937'; ctx.textAlign = 'center';
+      ctx.font = '150px serif';
+      ctx.fillText('🏆🥠🎉', 540, 250);
+      ctx.font = '900 64px sans-serif';
+      ctx.fillText('✨ BIG FORTUNE ✨', 540, 370);
+      ctx.font = '900 58px sans-serif';
+      ctx.fillText('今日大吉', 540, 455);
+      ctx.font = '700 44px sans-serif';
+      let y = wrapCanvasText(ctx, lastJackpot.en, 540, 580, 880, 58);
+      y = wrapCanvasText(ctx, lastJackpot.zh, 540, y + 26, 880, 58);
+      ctx.font = '900 46px sans-serif';
+      ctx.fillText('🍀 Lucky Numbers', 540, y + 60);
+      ctx.fillText((lastJackpot.luckyNumbers || []).join(' · '), 540, y + 130);
+      ctx.font = '600 36px sans-serif';
+      ctx.fillText(lastJackpot.date.toLocaleDateString('en-US',
+        { year: 'numeric', month: 'long', day: 'numeric' }), 540, 1180);
+      ctx.font = '800 38px sans-serif';
+      ctx.fillText("TODAY'S DOPAMINE FORTUNE", 540, 1240);
+      ctx.fillText('Created by Ren Wei Shi', 540, 1295);
+      const a = document.createElement('a');
+      a.href = c.toDataURL('image/png');
+      a.download = 'big-fortune-card.png';
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+    function printRewardCard() {
+      const card = document.getElementById('reward-card');
+      if (!card || !lastJackpot) return;
+      const w = window.open('', '_blank');
+      if (!w) { downloadRewardCard(); return; }
+      const clone = card.cloneNode(true);
+      clone.querySelectorAll('button').forEach(b => b.remove());
+      w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Big Fortune Card</title></head>' +
+        '<body style="font-family:sans-serif;display:flex;justify-content:center;padding:40px;">' +
+        clone.outerHTML + '</body></html>');
+      w.document.close();
+      w.focus();
+      setTimeout(() => w.print(), 350);
+    }
+    function saveFortune() {
+      const text = fortuneText();
+      try {
+        const saved = JSON.parse(localStorage.getItem('dopamine-fortune-saved') || '[]');
+        saved.unshift({ text, savedAt: new Date().toISOString() });
+        localStorage.setItem('dopamine-fortune-saved', JSON.stringify(saved.slice(0, 50)));
+      } catch (e) {}
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'dopamine-fortune.txt';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    async function shareFortune() {
+      const text = fortuneText();
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: "Today's Dopamine Fortune", text, url: location.href });
+          return;
+        }
+        throw new Error('share unavailable');
+      } catch (e) {
+        try {
+          await navigator.clipboard.writeText(text + '\n' + location.href);
+          alert(currentLang === 'zh' ? '籤文已複製，可以貼上分享。' : 'Fortune copied. You can paste and share it.');
+        } catch (err) {
+          alert(text);
+        }
+      }
+    }
+    // Settings are hidden from guests: long-press the title badge, or tap it five times.
+    (function setupHiddenSettings() {
+      const trigger = document.getElementById('secret-trigger');
+      if (!trigger) return;
+      let pressTimer = null;
+      let taps = 0;
+      let tapTimer = null;
+      trigger.addEventListener('pointerdown', () => {
+        pressTimer = setTimeout(openSettings, 1400);
+      });
+      ['pointerup','pointerleave','pointercancel'].forEach(evt => {
+        trigger.addEventListener(evt, () => { if (pressTimer) clearTimeout(pressTimer); });
+      });
+      trigger.addEventListener('click', () => {
+        taps += 1;
+        clearTimeout(tapTimer);
+        tapTimer = setTimeout(() => { taps = 0; }, 1800);
+        if (taps >= 5) { taps = 0; openSettings(); }
+      });
+    })();
+
+
+    // Mechanical lever: drag the red ball downward, feel ratchet clicks, release past halfway to spin.
+    (function setupMechanicalLever() {
+      const lever = document.getElementById('lever-box');
+      const arm = document.getElementById('lever-arm');
+      if (!lever || !arm) return;
+      let dragging = false;
+      let startY = 0;
+      let progress = 0;
+      let lastClick = 0;
+      function setLever(p) {
+        progress = Math.max(0, Math.min(1, p));
+        const scaleY = 1 - progress * 1.85;
+        const tilt = progress * 7;
+        arm.style.transform = `translateX(-50%) rotate(${tilt}deg) scaleY(${scaleY})`;
+      }
+      lever.addEventListener('pointerdown', e => {
+        if (isSpinning) return;
+        dragging = true;
+        startY = e.clientY;
+        progress = 0;
+        lastClick = 0;
+        lever.classList.add('dragging');
+        lever.setPointerCapture && lever.setPointerCapture(e.pointerId);
+        autoUnlockAllEngines();
+        e.preventDefault();
+      });
+      lever.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        const dy = e.clientY - startY;
+        setLever(dy / 105);
+        const clickStep = Math.floor(progress * 6);
+        if (clickStep > lastClick) {
+          lastClick = clickStep;
+          playWebAudioNote(520 + clickStep * 90, 0.035);
+          if (navigator.vibrate) navigator.vibrate(8);
+        }
+        e.preventDefault();
+      });
+      function finish(e) {
+        if (!dragging) return;
+        dragging = false;
+        lever.classList.remove('dragging');
+        const dy = e.clientY - startY;
+        const shouldSpin = progress >= 0.22 || dy > -18;
+        arm.style.transform = '';
+        if (shouldSpin) {
+          if (navigator.vibrate) navigator.vibrate([25, 30, 45]);
+          startSpin();
+        }
+        progress = 0;
+      }
+      lever.addEventListener('pointerup', finish);
+      lever.addEventListener('pointercancel', finish);
+    })();
+
+    // Initialize
+    document.getElementById('cfg-event').value = DEFAULT_EVENT_CONFIG.eventNameZh;
+    document.getElementById('cfg-couple').value = DEFAULT_EVENT_CONFIG.vipNamesZh;
+    document.getElementById('cfg-code').value = DEFAULT_EVENT_CONFIG.jackpotCode;
+    fortunes = buildPresetFortunes('healing');
+    initMarquee();
+    loadState();
+  </script>
+</body>
+</html>
